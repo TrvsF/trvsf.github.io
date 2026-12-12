@@ -2533,6 +2533,344 @@
                                 & love
       `,
     },
+    {
+      text: `
+        bit & bat this & that
+        can't believe my mouth, did
+        in a dream, stuffed with creme
+        those precious words
+        to such a fiend
+
+        to little too
+        hence 4th be with you
+        swimming in a melted pool
+        not cool, no love
+        fits me like
+
+        something i'll never do
+        get close 2 u too
+      `,
+    },
+    {
+      text: `
+        i came in & went to see a person
+        that i'd met
+        his hair were cheap & fuzzy &
+        her cheeks had been wept
+        lying on my tummy, i went to
+        make a move
+        but the phones been called,
+        she's blocked both doors,
+        & a boot feeds my dick
+
+        now they liquid's brown, fuzzy & kept abrick
+        he's taken my hand like eros in mud
+        she's chopped it off with a reyt loud thud
+        i'm crawling in skin & allmighty heaven
+        above together crowds, fighting in the street
+
+        i'd like to live forever now
+        you try & kill the weak
+
+        but it can't be done
+        too much sun & fun
+        we've had a tonne
+        of ambiguous jest
+        shat across ur chest
+        for the festival
+        where ur testable
+        & changing but
+        only on the surfacelevl
+        detestable i know
+        gay & slow
+        chairs i throw
+        2u
+      `,
+    },
+    {
+      text: `
+        you follow the figure eight
+        it appears late & lame
+        spot inperfections that's the game
+        find its crust, like the bush
+        go on & imagine fame
+
+        that's no way, to live
+        you must keep your head
+        from going the way of the siv
+        pouring & borring these pieircing deep eyes
+        taken them on the ride, you'll survive
+
+        know your pride & its limits
+        listening to their words while you fidget
+        exist without bordensome ghost
+        have patience in correlation
+        to those who love the most
+        
+        (outward love, unlike her ghost)
+      `,
+    },
+    {
+      text: `
+        meet meat it's easier on streets
+        feeling fleet you turn to ur brother
+        rather meak. stand with ur feet
+        whichever means and actions
+        make it discrete, then lead
+        or listen, your mission disission
+        nuclear fission & war. women
+        in war, no orders at all
+        no great call, big & tall
+        
+        (just a bunch of carz
+         groups of jafars
+         hypnotised by afar
+         to begin anew
+         like me + u:)
+      `,
+    },
+    {
+      text: `
+        isn't it insilled to worry
+        to keep keep a tally, maybe marry
+        then float off to sky, see thru
+        with another familiar set of eyes
+        a flurry of lies, unbernonst 2 the speaker
+        so you sit & think aBout getting weaker
+        then stand, on the brink of something deeper
+        
+        sink & hail to the master
+        but you go faster, if only to outlast her
+        in chains you never could disipher
+        & now you see them toc
+        in any old loch, the young ones too
+        though not within you
+        no matter how long u sit & think it thru
+        
+        so run find the edge & overcome
+        the everlasting battle has just begun
+      `,
+    },
+    {
+      text: `
+        i see the finish line
+        & i don't speed up
+      `,
+    },
+    {
+      text: `
+        like something awful moves
+        something i can't explain
+      `,
+    },
+    {
+      text: `
+        slabs ocupy the paths
+        mallow the sparrow flys above
+        doing what u never could
+        a breeding heart & jealous dove
+        never chasing the sholder shove
+        just prayed for the one above
+        mother would be naked
+        & the water would be shallow
+        but you can fly now
+        hopefully there's no flood
+      `,
+    },
+    {
+      text: `
+        just eat again
+        get high again
+        your worth it 2 feel
+        don't settle 4 reels
+        get up & kneel
+        and when there's no-one
+        left to kill, you'll
+        know to have won
+      `,
+    },
+    {
+      text: `
+        man is sound & cuts his waves
+        tho meant well know with nothing 2 say
+        i twirl & dance to mysterious tones
+        then the next day arrive in papers & phones
+        that noise in their mesured way
+        incapablew of living another day
+        but now do it anyhow
+        4 the mind cannot comprehend the town
+        full of mouths, slathering hot
+        so burn them down
+        forget me not
+      `,
+    },
+    {
+      text: `
+        no time to wait
+        no patience to feel
+        & with nobody hear
+        is anyone real
+
+        i can imagine us
+        pushing up closer
+        & as the other erupts
+        hands move 2 hold her
+
+        imaginary limbs designed as my own
+        a slegh of horses promised to take us home
+        as they weive unfamiliar monotanus sound
+        you yern to get off & feel the ground
+      `,
+    },
+    {
+      text: `
+        what ugly streets for a soul 2 fly
+        which barren sheets 2 choose to die
+        & when i look up at the vacant mist
+        i pick up a candle
+        & wave my empty fist
+
+        it doesn't happen like this
+        i cannot flow like you know
+        i cannot dive in bliss
+        we must go slow, but kiss
+      `,
+    },
+    {
+      text: `
+        this cruel insission
+        of the mind
+        that claws its flaws
+        & pushes out kind
+        
+        i pursue the few
+        that come into view
+        but that's not enough
+        never, always 4 u
+      `,
+    },
+    {
+      text: `
+        lean-over & whisper
+        there's nothing-between us
+        xecpt the end-less river
+        a rope
+        & a pair of tweezers
+        
+        if you could stretch
+        knees up
+        & account 4 bushness
+        
+        then i would shout
+        for us, over there
+        it's 'im that's fear-less
+      `,
+    },
+    {
+      text: `
+        how i, now i come 2 u
+        wrapped like glue, potted
+        like some animals do
+        get thru, make haste
+        there's crowds now, funnel
+        thru the tip around to chase
+        infront of that place
+        divided on stage
+        earn their page
+        woven again, elsewhere 4 a change
+        only offer for a train
+        for away snowy lanes
+        close rushing blood vains
+        & stains
+      `,
+    },
+    {
+      text: `
+        express urself
+        create world
+        live in it, curled
+        lie-in, feel frilled
+        but never filled
+      `,
+    },
+    {
+      text: `
+        all the time is yours
+        thru all the windows & floors
+        all the cracks & wars
+        spears sharp & plenty
+        held not just by the enemy
+        but everybody
+        so few, & you
+        staring out
+        wondering what not
+        to do
+      `,
+    },
+    {
+      text: `
+        i hold my life out 4 something more
+        god we're standing oh so tall
+        look out in love, hear you all
+        oh my god there's nothing there atall
+      `,
+    },
+    {
+      text: `
+        you can't do that sitting at the laundrymat
+        crying out to statues, seeing if u can get that
+        lying on their faces sedate us chase fuss
+        make up shake down, living in this rooster crown
+        the middle is burnt down you've been dying a while now
+        check ur oracle anyhow- he knows how 2 dance
+
+        loosen ur pants
+        unbuckle ur shoe
+        you know he's going to get in u
+
+        the galaxies ragin' on ur nothing like ur old mam
+        this shoulder weights a tonne, & i got nothing going on
+        but fires still fighting up an experation on ur foot
+        keeps u from getting out, & shouting around what's about
+        look around out-loud amke sure no-one's getting owlt
+        time to pounce, get urself down to trance
+
+        move with ur hands
+        think it all thru
+        see how she gets into u
+      `,
+    },
+    {
+      text: `
+        tall against the floor u crawl
+        in moments withing 4 it all
+        sending drums via space-man runs
+        running out of funds til tomorrows
+        learning how it's steep, & weak
+        to not wake you in ur sleep
+        so i peep
+
+        now the lights are on this side of the house
+        both filled with mouse memories
+        dreaming of cattle vercetamies, lexture me
+        why don't i feel as strong as you
+        & i do, when will you come thru
+        won't my building last
+        won't my limbs thrash
+        can you see my leesh? 
+        sheesh, good job it's breif
+
+        but it's been forevers now
+        funny how, those word's meanings
+        cow & caw, against the call
+        with it all, but not alongside
+        it all, it's all small & within
+        my pocket, my twin space kin
+        it's been a while since i've cried
+        & been allowed
+                        to let you in
+      `,
+    },
   ];
 
   const TAB_WIDTH = 4;
