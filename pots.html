@@ -40,10 +40,14 @@
  
     <script src="potd/potd-data.js"></script>
     <script>
-        // a new photo every minute. each day (UK time) the photos get shuffled
+        // a new photo every 33 seconds. each day (UK time) the photos get shuffled
         // into a fresh order, seeded by the date, so everyone sees the same photo
-        // at the same minute. with 1440 or more photos nothing repeats in a day.
+        // at the same time. a day has 2619 turns of 33 seconds (the last one is cut
+        // short by midnight), so with 2619 or more photos nothing repeats in a day.
         // potd_arr comes from potd/potd-data.js, made by potd.py.
+
+        const SECONDS_PER_PHOTO = 33;  // change this to speed it up or slow it down
+        const TURNS_PER_DAY = Math.ceil(86400 / SECONDS_PER_PHOTO);
  
         const Photos = typeof potd_arr === "undefined" ? [] : potd_arr;
  
@@ -52,13 +56,13 @@
  
         const UkClock = new Intl.DateTimeFormat("en-GB", {
             timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
-            hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+            hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
         });
  
         function UkTime(ms) {
             const parts = {};
             UkClock.formatToParts(new Date(ms)).forEach((p) => { parts[p.type] = p.value; });
-            return parts;  // e.g. { day: "22", month: "12", year: "2026", hour: "00", minute: "41" }
+            return parts;  // e.g. { day: "22", month: "12", year: "2026", hour: "00", minute: "41", second: "07" }
         }
  
         // the same random numbers every time for the same seed
@@ -82,14 +86,14 @@
         }
  
         let ShownDay = -1;
-        let ShownMinute = -1;
+        let ShownTurn = -1;
         let Order = [];
  
-        function ShowPhoto(day, minute) {
-            ImageElement.src = Order[minute % Order.length];
+        function ShowPhoto(day, turn) {
+            ImageElement.src = Order[turn % Order.length];
  
-            // load the next minute's photo now so it shows straight away
-            const next = minute + 1 < 1440 ? Order[(minute + 1) % Order.length] : ShuffledForDay(day + 1)[0];
+            // load the next photo now so it shows straight away
+            const next = turn + 1 < TURNS_PER_DAY ? Order[(turn + 1) % Order.length] : ShuffledForDay(day + 1)[0];
             new Image().src = next;
         }
  
@@ -97,19 +101,25 @@
             const now = Date.now();
             const uk = UkTime(now);
             const day = Math.floor(Date.UTC(+uk.year, +uk.month - 1, +uk.day) / 86400000);
-            const minute = +uk.hour * 60 + +uk.minute;  // 0 to 1439
+            const second = +uk.hour * 3600 + +uk.minute * 60 + +uk.second + (now % 1000) / 1000;  // since midnight
+            const turn = Math.floor(second / SECONDS_PER_PHOTO);  // 0 to 2618
  
             if (day !== ShownDay) {
                 Order = ShuffledForDay(day);
             }
-            if (day !== ShownDay || minute !== ShownMinute) {
+            if (day !== ShownDay || turn !== ShownTurn) {
                 ShownDay = day;
-                ShownMinute = minute;
-                ShowPhoto(day, minute);
+                ShownTurn = turn;
+                ShowPhoto(day, turn);
             }
  
-            const left = Math.floor((60000 - (now % 60000)) / 1000);  // seconds until the next photo
-            CountdownElement.innerHTML = "00:" + (left < 10 ? "0" + left : left);
+            // seconds until the next photo (the last turn of the day ends at midnight)
+            const turnStarts = turn * SECONDS_PER_PHOTO;
+            const turnEnds = Math.min(turnStarts + SECONDS_PER_PHOTO, 86400);
+            const left = Math.min(Math.floor(turnEnds - second), turnEnds - turnStarts - 1);
+            const mins = Math.floor(left / 60);
+            const secs = left % 60;
+            CountdownElement.innerHTML = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
         }
  
         if (Photos.length > 0) {
@@ -123,4 +133,3 @@
     <script src="scripts/text-animate.js"></script>
 </body>
 </html>
- 
