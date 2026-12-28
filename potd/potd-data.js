@@ -2791,7 +2791,6 @@ const potd_arr = [
     "potd/7a47bc6969fb96fe.jpg",
     "potd/e016cfcc2d086e29.jpg",
     "potd/adf6a8dc11dcb5b3.jpg",
-    "potd/82629744ee3b8136.jpg",
     "potd/6cc053d67ac860cf.jpg",
     "potd/c1dad204e13b0fe7.jpg",
     "potd/491c4156161ffd93.jpg",
@@ -2966,7 +2965,6 @@ const potd_arr = [
     "potd/7875be2bfe5c6689.jpg",
     "potd/80bd90a78c919b0c.jpg",
     "potd/e30aeaf505e3ad5d.jpg",
-    "potd/8127d71d07bae371.jpg",
     "potd/6027ad5066e02af9.jpg",
     "potd/67d8fd5462d1a166.jpg",
     "potd/d3caf385c1a5fbd8.jpg",
@@ -3109,7 +3107,6 @@ const potd_arr = [
     "potd/b289fb5691dde6ab.jpg",
     "potd/a9614f244ffacc45.jpg",
     "potd/09cd4657a287e6bc.jpg",
-    "potd/3b4fcdbe46447e3e.jpg",
     "potd/0b0ac17255e78419.jpg",
     "potd/073d75d3a8ddab19.jpg",
     "potd/355588fb355aa2b9.jpg",
@@ -3599,5 +3596,8 @@ const potd_arr = [
     "potd/89403a29bb76f59c.jpg",
     "potd/f70b7a8f49097de7.jpg",
     "potd/69c81c90782318e7.jpg",
-    "potd/cb949a9b17d7f439.jpg"
+    "potd/cb949a9b17d7f439.jpg",
+    "potd/90fd8e2efa088099.jpg",
+    "potd/189fef4d8c4c36fc.jpg",
+    "potd/40c8626a7aa5371f.jpg"
 ];
