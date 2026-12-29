@@ -3599,5 +3599,6 @@ const potd_arr = [
     "potd/cb949a9b17d7f439.jpg",
     "potd/90fd8e2efa088099.jpg",
     "potd/189fef4d8c4c36fc.jpg",
-    "potd/40c8626a7aa5371f.jpg"
+    "potd/40c8626a7aa5371f.jpg",
+    "potd/924f693e1040ef3c.jpg"
 ];
