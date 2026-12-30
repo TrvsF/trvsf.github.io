@@ -230,6 +230,15 @@
   top: 50%;
 }
 
+#picz-link a {
+  text-decoration: none;
+  color: white;
+  position: absolute;
+  transform: rotate(-14deg);
+  left: 80%;
+  top: 84%;
+}
+
 #film a {
   text-decoration: none;
   color: white;
@@ -630,5 +639,57 @@
   .poem-body {
     padding-top: 3.67rem;
     font-size: 1.1rem;
+  }
+}
+
+.art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3vw;
+  height: calc(100vh - 7rem);
+  height: calc(100dvh - 7rem);
+  margin: 0 11%;
+}
+
+/* only max sizes, so tall & wide picz both keep their shape */
+.art img {
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 46vw;
+  max-height: 100%;
+}
+
+.art .poem {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-height: 100%;
+  margin: 0;
+  padding-bottom: 0;
+}
+
+.art .poem-body {
+  padding-top: 0;
+}
+
+/* narrow or upright screens: pic on top, poem underneath */
+@media (max-width: 800px), (orientation: portrait) {
+  .art {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+
+  .art img {
+    max-width: 100%;
+    max-height: 50%;
+  }
+
+  .art .poem {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-width: 100%;
   }
 }

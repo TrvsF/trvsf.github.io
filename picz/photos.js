@@ -45,7 +45,10 @@ const picz_outros = [
     "her",
 ];
 
-const FullSizeList = typeof picz_arr === "undefined" ? [] : picz_arr;
+const AllPicz = typeof picz_arr === "undefined" ? [] : picz_arr;
+// picz_art only exists on the ar t page (art-data.js)
+const ArtPicz = typeof picz_art === "undefined" ? [] : picz_art;
+const FullSizeList = ArtPicz.length ? ArtPicz.map(name => "photographs/" + name) : AllPicz;
 const SmallSizeList = typeof picz_small_arr === "undefined" ? [] : picz_small_arr;
 
 const LoadedImgNames = new Set();

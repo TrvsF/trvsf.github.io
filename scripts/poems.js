@@ -15,11 +15,12 @@
   let sound = null;
  
   function setSound(pageNumber) {
+    if (!playBtn) return;
     if (sound) sound.pause();
     const src = AUDIO[pageNumber];
     sound = src ? new Audio(src) : null;
     if (sound) sound.preload = "auto";
-    if (playBtn) playBtn.style.display = sound ? "" : "none";
+    playBtn.style.display = sound ? "" : "none";
   }
  
   function playSound() {
@@ -63,6 +64,7 @@
         bursting at the seems
         screams
       `,
+      art: true,
     },
     {
       text: `
@@ -88,6 +90,7 @@
 
         or : i never belived anyway
       `,
+      art: true,
     },
     {
       text: `
@@ -101,16 +104,15 @@
         she slides right in
 
         but these aren't teachers
-        they just gargle & spin
-        like great trunks or something within
-        that part of you
-                        who thinks it impossible to win
+        they just gargle & spin, like great trunks or something within
+        that part of you who thinks it impossible to win
         
         while you know rest
         the illusive sort
         your long game finished
         it's time to court 
       `,
+      art: true,
     },
     {
       text: `
@@ -134,6 +136,7 @@
         beautiful one
         take me in
       `,
+      art: true,
     },
     {
       text: `
@@ -146,6 +149,7 @@
         within your shapes & bends
         those things that make u cool
       `,
+      art: true,
     },
     {
       text: `
@@ -201,6 +205,7 @@
         into yours
         as i see him
       `,
+      art: true,
     },
     {
       text: `
@@ -242,6 +247,7 @@
         & good to eat
         & slave slaves away
       `,
+      art: true,
     },
     {
       text: `
@@ -250,6 +256,7 @@
         for the master, who guides my way
         exists in everyone
       `,
+      art: true,
     },
     {
       text: `
@@ -274,6 +281,7 @@
         strangled by limbs
         where do you begin
       `,
+      art: true,
     },
     {
       text: `
@@ -294,6 +302,7 @@
         roof of my mouth, guiding me
         to the vast unknown, just down the way
       `,
+      art: true,
     },
     {
       text: `
@@ -421,7 +430,7 @@
     },
     {
       text: `
-        buys paint from the shop
+        buy paint from the shop
         while the streetpath lies with piano ontop
         & you just can't believe the playing's stopped
         piercing the skin all around you
@@ -435,17 +444,8 @@
         to catch the jesus without his crown
         & the undertaker's son is starting 2 frown
         he knows he wants her
-
-        but the masses have been selling sweets
-        to any abody that they meet
-        especially those with egyptian feet
-        they float atop rubble
-
-        the sun will surely rise today
-        atop the world, your breats, forsay
-        now, there's only a thing left to be
-        gay
       `,
+      art: true,
     },
     {
       text: `
@@ -470,6 +470,7 @@
       text: `
         4lone
       `,
+      art: true,
     },
     {
       text: `
@@ -514,6 +515,7 @@
 
         how strange
       `,
+      art: true,
     },
     {
       text: `
@@ -531,6 +533,7 @@
         you pull me close
         right in to you
       `,
+      art: true,
     },
     {
       text: `
@@ -567,6 +570,7 @@
         "let those treacherous bastards eat by themselves
                                                           they deserve each other"
       `,
+      art: true,
     },
     {
       text: `
@@ -583,6 +587,7 @@
         it's all right, just look a way
         for you are alive, & have nolt 2 say
       `,
+      art: true,
     },
     {
       text: `
@@ -634,6 +639,7 @@
         i'll mold you, fuck you
         into something more
       `,
+      // art: true, >:(
     },
     {
       text: `
@@ -643,6 +649,7 @@
         & the brick, & some fkn prick
         who takes u out to drink
       `,
+      art: true,
     },
     {
       text: `
@@ -651,8 +658,7 @@
         while the king just pours
         & his eyes are bred & shot
         after last night's trip to the parking lot
-        but neither of them are able to
-        spot me
+        but neither of them are able to spot me
 
         & the commisioned man
         waves his spoons in hand
@@ -669,6 +675,7 @@
         i can't understand why they won't come 4 me
         but we all, we all understand totally
       `,
+      art: true,
     },
     {
       text: `
@@ -692,6 +699,7 @@
         a voice lay on the other end
         "don't forget who you are"
       `,
+      art: true,
     },
     {
       text: `
@@ -700,6 +708,7 @@
         hook line
         time to die
       `,
+      art: true,
     },
     {
       text: `
@@ -718,6 +727,7 @@
         & now, in the face of someone small
         she turns, for something more
       `,
+      art: true,
     },
     {
       text: `
@@ -737,6 +747,7 @@
         but in my face
         i feel them much
       `,
+      art: true,
     },
     {
       text: `
@@ -789,6 +800,7 @@
         i wanted a-new
         enougth to get you
       `,
+      art: true,
     },
     {
       text: `
@@ -843,11 +855,11 @@
         would it balance
         like a robin on the line
         or does it belong to another
-        like that palastian man
-                                & his wine
+        like that palastian man & his wine
         i hope it's him
         it was mine for a time
       `,
+      art: true,
     },
     {
       text: `
@@ -959,6 +971,7 @@
         where all those
         have been before
       `,
+      art: true,
     },
     {
       text: `
@@ -1025,6 +1038,7 @@
         lingering thru, your feel
         returns in waves, when i'm tired again
       `,
+      art: true,
     },
     {
       text: `
@@ -1102,6 +1116,7 @@
       text: `
         some strange part of me is now yours
       `,
+      art: true,
     },
     {
       text: `
@@ -1298,6 +1313,7 @@
         truely duelality lets you stand &
         die; but my home lives, as do i
       `,
+      art: true,
     },
     {
       text: `
@@ -1404,6 +1420,7 @@
         as water flows
         & returns anew
       `,
+      art: true,
     },
     {
       text: `
@@ -1417,6 +1434,7 @@
         my eyes water when i see her hairs
         but my muscles tear, as i'm dragged & smashed
       `,
+      art: true,
     },
     {
       text: `
@@ -1479,6 +1497,7 @@
         how horrible to look up at night
         & not know if that's a star, or someone's light
       `,
+      art: true,
     },
     {
       text: `
@@ -1504,6 +1523,7 @@
         limbs to bare
         felt everywhere
       `,
+      art: true,
     },
     {
       text: `
@@ -1559,6 +1579,7 @@
         i wish they'd keep it down
         i'm trying to sleep (now)
       `,
+      art: true,
     },
     {
       text: `
@@ -1592,6 +1613,7 @@
         horrifically mean
         compleatly unseen
       `,
+      art: true,
     },
     {
       text: `
@@ -1637,7 +1659,8 @@
         a lone knight
         from a daytime fable
         my enemies wide
-        carries many noses & hide
+        carries many noses
+        commands the skies
         & grows to many my size
         while i walk around
         to find a place to hide
@@ -1646,12 +1669,12 @@
         
         for my final act
         an attack, on the crack
-        when i see that
         in open air
         i'll thrust in bare
         find a chair
         lay & stare 
       `,
+      art: true,
     },
     {
       text: `
@@ -1679,6 +1702,7 @@
         but this sky a woman
         who comforts & holds
       `,
+      art: true,
     },
     {
       text: `
@@ -1686,6 +1710,7 @@
         not travelled by tired minds, who cannot explain
         why it may be or why they're in so much pain
       `,
+      art: true,
     },
     {
       text: `
@@ -1696,6 +1721,7 @@
         that time too early
         time to paste
       `,
+      art: true,
     },
     {
       text: `
@@ -1754,6 +1780,7 @@
         hold me end to end like a medevil freak
         tell the procession i was never weak
       `,
+      art: true,
     },
     {
       text: `
@@ -1804,6 +1831,7 @@
         abosolute condemnation
         like every other generation
       `,
+      art: true,
     },
     {
       text: `
@@ -2016,6 +2044,7 @@
         my eyes popped out my head
         & brain splattered on the wall behind me
       `,
+      art: true,
     },
     {
       text: `
@@ -2027,6 +2056,7 @@
         repent repent
         your miricle
       `,
+      art: true,
     },
     {
       text: `
@@ -2086,6 +2116,7 @@
         "yes" he says
         i don't feel old
       `,
+      art: true,
     },
     {
       text: `
@@ -2124,6 +2155,7 @@
         who's it behold to
         will it save me?
       `,
+      art: true,
     },
     {
       text: `
@@ -2256,6 +2288,7 @@
         i'm just left replaying
         like a singed disgrace
       `,
+      art: true,
     },
     {
       text: `
@@ -2330,6 +2363,7 @@
         sitting in silence
         hearing the thunder
       `,
+      art: true,
     },
     {
       text: `
@@ -2340,6 +2374,7 @@
         or something fleeting
         where there's no netting
       `,
+      art: true,
     },
     {
       text: `
@@ -2425,6 +2460,7 @@
         you hack, loved
         but not like that
       `,
+      art: true,
     },
     {
       text: `
@@ -2439,6 +2475,7 @@
         to a darker place, where you cannot race
         today
       `,
+      art: true,
     },
     {
       text: `
@@ -2550,6 +2587,7 @@
         something i'll never do
         get close 2 u too
       `,
+      art: true,
     },
     {
       text: `
@@ -2656,6 +2694,7 @@
         i see the finish line
         & i don't speed up
       `,
+      art: true,
     },
     {
       text: `
@@ -2688,6 +2727,7 @@
         left to kill, you'll
         know to have won
       `,
+      art: true,
     },
     {
       text: `
@@ -2703,6 +2743,7 @@
         so burn them down
         forget me not
       `,
+      art: true,
     },
     {
       text: `
@@ -2721,6 +2762,7 @@
         as they weive unfamiliar monotanus sound
         you yern to get off & feel the ground
       `,
+      art: true,
     },
     {
       text: `
@@ -2806,6 +2848,7 @@
         wondering what not
         to do
       `,
+      art: true,
     },
     {
       text: `
@@ -2814,6 +2857,7 @@
         look out in love, hear you all
         oh my god there's nothing there atall
       `,
+      art: true,
     },
     {
       text: `
@@ -2839,6 +2883,7 @@
         think it all thru
         see how she gets into u
       `,
+      art: true,
     },
     {
       text: `
@@ -2877,10 +2922,29 @@
  
   if (!POEMS.length) return;
  
-  const order = POEMS.map((_, i) => i);
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+  function shuffled(list) {
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+ 
+  // the ar t page only shows poems marked  art: true  (or all, if none are)
+  const isArt = document.getElementById("poem")?.hasAttribute("data-art") ?? false;
+  const all = POEMS.map((_, i) => i);
+  const marked = all.filter((i) => POEMS[i].art === true);
+  const pool = isArt && marked.length ? marked : all;
+ 
+  const order = shuffled(pool);
+  if (isArt) {
+    // a few more shuffles, so each trip round the picz pairs them differently
+    for (let round = 1; round < 20; round++) {
+      const next = shuffled(pool);
+      if (next.length > 1 && next[0] === order[order.length - 1]) next.push(next.shift());
+      order.push(...next);
+    }
   }
  
   let root = document.getElementById("poem");
@@ -2943,7 +3007,7 @@
     root.scrollTop = 0;
     setSound(n + 1);
 
-    if (updateUrl) {
+    if (updateUrl && !isArt) {
       const hash = `#${n + 1}`;
       try {
         history.replaceState(null, "", hash);
@@ -2964,7 +3028,7 @@
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        step(n);
+        el.click();
       }
     });
   }
@@ -2979,13 +3043,14 @@
     else if (e.key === "ArrowRight") step(1);
   });
  
-  if (POEMS.length < 2) {
+  if (POEMS.length < 2 && !isArt) {
     const arrows = document.querySelector(".picz-arrows");
     if (arrows) arrows.style.display = "none";
   }
  
   // poems.html#12 opens poem 12; with no number, start on a random one.
   function posFromHash() {
+    if (isArt) return 0;
     const n = parseInt(location.hash.slice(1), 10);
     return n >= 1 && n <= POEMS.length ? order.indexOf(n - 1) : 0;
   }
