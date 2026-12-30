@@ -136,7 +136,6 @@
         beautiful one
         take me in
       `,
-      art: true,
     },
     {
       text: `
