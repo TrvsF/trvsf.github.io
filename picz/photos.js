@@ -46,10 +46,10 @@ const picz_outros = [
 ];
 
 const AllPicz = typeof picz_arr === "undefined" ? [] : picz_arr;
-// picz_art only exists on the ar t page (art-data.js)
-const ArtPicz = typeof picz_art === "undefined" ? [] : picz_art;
-const FullSizeList = ArtPicz.length ? ArtPicz.map(name => "photographs/" + name) : AllPicz;
+const IsArt = typeof picz_art !== "undefined";
 const SmallSizeList = typeof picz_small_arr === "undefined" ? [] : picz_small_arr;
+const ArtPicz = IsArt && picz_art.length ? picz_art.map(name => "photographs/" + DownSizeFor(name)) : SmallSizeList;
+const FullSizeList = IsArt ? ArtPicz : AllPicz;
 
 const LoadedImgNames = new Set();
 var Images = [];
@@ -82,6 +82,10 @@ function Shuffle(array) {
         array[randomIndex], array[remaining]];
     }
 }
+function DownSizeFor(src) {
+    return String(src).replace(/(-down)?(\.[^./]+)$/, "-down$2");
+}
+
 function FullSizeFor(src) {
     return String(src).replace(/-down(\.[^./]+)?$/, "$1");
 }
