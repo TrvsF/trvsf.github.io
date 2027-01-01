@@ -65,7 +65,7 @@ const picz_art = [
     "Uploaded_32_Photo27_10A.jpg",
     "Uploaded_31_Photo21_16A.jpg",
     "Uploaded_30_Photo25_12A.jpg",
-    "Uploaded_30_CNV00027.jpg",
+    "Uploaded_30_CNV00027.JPG",
     "Uploaded_28_Photo26_11A.jpg",
     "Uploaded_23_Photo24_13A.jpg",
     "Uploaded_14_Photo09_28A.jpg",

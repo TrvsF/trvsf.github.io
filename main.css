@@ -234,9 +234,9 @@
   text-decoration: none;
   color: white;
   position: absolute;
-  transform: rotate(-14deg);
-  left: 80%;
-  top: 84%;
+  transform: rotate(14deg);
+  left: 45%;
+  top: 55%;
 }
 
 #film a {

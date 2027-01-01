@@ -46,12 +46,15 @@ const picz_outros = [
 ];
 
 const AllPicz = typeof picz_arr === "undefined" ? [] : picz_arr;
-const IsArt = typeof picz_art !== "undefined";
+// picz_art only exists on the ar t page (art-data.js)
+const ArtPicz = typeof picz_art === "undefined" ? [] : picz_art;
+const FullSizeList = ArtPicz.length ? ArtPicz.map(name => "photographs/" + name) : AllPicz;
 const SmallSizeList = typeof picz_small_arr === "undefined" ? [] : picz_small_arr;
-const ArtPicz = IsArt && picz_art.length ? picz_art.map(name => "photographs/" + DownSizeFor(name)) : SmallSizeList;
-const FullSizeList = IsArt ? ArtPicz : AllPicz;
 
-const LoadedImgNames = new Set();
+const LoadingSrc = "../pictures/camera/loading-small.webp";
+const LoadingDelay = 100;   // ms, stops the loading screen flashing up for quick ones
+const MaxFails = 3;
+const Pics = new Map();     // src -> Image, just the current pic & its neighbours
 var Images = [];
 let CurrentImageIndex = 0;
 let MaxIndex = -1;
@@ -82,10 +85,6 @@ function Shuffle(array) {
         array[randomIndex], array[remaining]];
     }
 }
-function DownSizeFor(src) {
-    return String(src).replace(/(-down)?(\.[^./]+)$/, "-down$2");
-}
-
 function FullSizeFor(src) {
     return String(src).replace(/-down(\.[^./]+)?$/, "$1");
 }
@@ -98,18 +97,55 @@ function WrapIndex(index, length) {
     return ((index % length) + length) % length;
 }
 
-let ShouldCycle = false;
-let PreloadIndex = 1;
+let ShowId = 0;             // goes up on every change, so old loads know to give up
+let LastDelta = 1;
+let FailCount = 0;
+let LoadingTimer = 0;
+
+function IsReady(img) {
+    return img.complete && img.naturalWidth > 0;
+}
+
+function GetPic(src) {
+    let pic = Pics.get(src);
+    if (!pic) {
+        pic = new Image();
+        pic.src = src;
+        Pics.set(src, pic);
+    }
+    return pic;
+}
+
+function DropPic(src) {
+    const pic = Pics.get(src);
+    if (!pic) {
+        return;
+    }
+
+    pic.onload = pic.onerror = null;
+    pic.removeAttribute("src"); // cancels it if it's still downloading
+    Pics.delete(src);
+}
+
+function NeighbourSrcs() {
+    return [1, -1, 2].map(d => Images[WrapIndex(CurrentImageIndex + d, Images.length)]);
+}
 
 function SetImage() {
-    PreloadIndex = 1;
-    ShouldCycle = false;
-
     if (!ImageElement || Images.length === 0) {
         return;
     }
 
-    ImageElement.src = Images[CurrentImageIndex];
+    const id = ++ShowId;
+    const src = Images[CurrentImageIndex];
+
+    // stop every other download so this one gets all the bandwidth
+    const nearby = NeighbourSrcs();
+    for (const [other, img] of [...Pics]) {
+        if (other !== src && !(nearby.includes(other) && IsReady(img))) {
+            DropPic(other);
+        }
+    }
 
     if (IntroElement) {
         IntroElement.innerHTML = '"' + GetRandomElementFromList(picz_intros);
@@ -119,38 +155,73 @@ function SetImage() {
         OutroElement.innerHTML = GetRandomElementFromList(picz_outros) + '"';
     }
 
-    PreloadImage(CurrentImageIndex + PreloadIndex, true);
-    PreloadImage(CurrentImageIndex - 1, false);
+    clearTimeout(LoadingTimer);
+
+    const pic = GetPic(src);
+    LoadingTimer = setTimeout(() => {
+        ImageElement.alt = "";
+        ImageElement.src = LoadingSrc;
+    }, LoadingDelay);
+
+    // decode() waits for the download & the unpacking, big scans go blank for a bit without it
+    pic.decode().then(
+        () => DisplayPic(src, id),
+        () => IsReady(pic) ? DisplayPic(src, id) : SkipPic(src, id)
+    );
 }
 
-function PreloadImage(index, shouldchainpreload) {
-    if (Images.length === 0) {
+function DisplayPic(src, id) {
+    if (id !== ShowId) {
         return;
     }
 
-    const ImgName = Images[WrapIndex(index, Images.length)];
-    if (!ImgName || LoadedImgNames.has(ImgName)) {
-        return;
-    }
-
-    const PreloadImg = new Image();
-    PreloadImg.src = ImgName;
-    LoadedImgNames.add(ImgName);
-
-    if (shouldchainpreload) {
-        ShouldCycle = true;
-        PreloadImg.onload = () => CyclePreloadIndex();
-        PreloadImg.onerror = () => CyclePreloadIndex();
-    }
+    clearTimeout(LoadingTimer);
+    FailCount = 0;
+    ImageElement.alt = "";
+    ImageElement.src = src;
+    PreloadNeighbours(NeighbourSrcs(), id);
 }
 
-function CyclePreloadIndex() {
-    if (!ShouldCycle) {
+function SkipPic(src, id) {
+    if (id !== ShowId) {
         return;
     }
 
-    PreloadIndex++;
-    PreloadImage(CurrentImageIndex + PreloadIndex, true);
+    console.warn(`photos.js: couldn't load ${src}`);
+    DropPic(src);
+    FailCount++;
+
+    if (FailCount < MaxFails) {
+        CurrentImageIndex = WrapIndex(CurrentImageIndex + LastDelta, Images.length);
+        SetImage();
+        return;
+    }
+
+    clearTimeout(LoadingTimer);
+    ImageElement.alt = "picz won't load, try L or R";
+    ImageElement.removeAttribute("src");
+}
+
+// one at a time, & only the ones next to this one
+function PreloadNeighbours(srcs, id) {
+    if (id !== ShowId || srcs.length === 0) {
+        return;
+    }
+
+    const [src, ...rest] = srcs;
+    const next = () => PreloadNeighbours(rest, id);
+    const pic = GetPic(src);
+
+    if (IsReady(pic)) {
+        next();
+        return;
+    }
+
+    pic.onload = next;
+    pic.onerror = () => {
+        DropPic(src);
+        next();
+    };
 }
 
 function StepImage(delta) {
@@ -158,6 +229,8 @@ function StepImage(delta) {
         return;
     }
 
+    LastDelta = delta;
+    FailCount = 0;
     CurrentImageIndex = WrapIndex(CurrentImageIndex + delta, Images.length);
     SetImage();
 }
